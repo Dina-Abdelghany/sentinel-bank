@@ -1,5 +1,7 @@
 # Sentinel Bank
 
+![CI](https://github.com/Dina-Elmowafy/sentinel-bank/actions/workflows/ci.yml/badge.svg)
+
 A banking REST API built with Spring Boot. Customers can open accounts, deposit, withdraw and transfer money. Every withdrawal and transfer goes through a fraud check first. Suspicious ones are blocked and sent to an admin for review.
 
 **Tech:** Java 21, Spring Boot 4, Spring Security (JWT + BCrypt), Spring Data JPA, PostgreSQL, Flyway, MapStruct, JUnit 5, Mockito, Docker, GitHub Actions
