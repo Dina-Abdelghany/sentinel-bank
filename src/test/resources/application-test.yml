@@ -1,0 +1,21 @@
+spring:
+  datasource:
+    # LOCK_TIMEOUT: concurrency tests queue many transactions on the same row.
+    url: jdbc:h2:mem:banking-test;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1;LOCK_TIMEOUT=20000
+    username: sa
+    password: ""
+    hikari:
+      maximum-pool-size: 20
+
+banking:
+  security:
+    jwt-secret: test-secret-key-that-is-at-least-32-bytes-long
+  fraud:
+    # Only the high-amount rule is reachable in integration tests; the other rules
+    # are covered with a fixed clock in FraudRulesTest.
+    high-amount-threshold: 10000.00
+    velocity-max-transactions: 100000
+    velocity-window: 10m
+    daily-outgoing-limit: 100000000.00
+    new-account-age: 0s
+    new-account-max-amount: 1000000.00

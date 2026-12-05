@@ -1,0 +1,71 @@
+spring:
+  application:
+    name: sentinel-bank
+  profiles:
+    default: local
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none   # Flyway owns the schema (src/main/resources/db/migration)
+  flyway:
+    enabled: true
+  jackson:
+    default-property-inclusion: non_null
+
+server:
+  error:
+    include-stacktrace: never
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+springdoc:
+  swagger-ui:
+    operations-sorter: method
+    tags-sorter: alpha
+
+banking:
+  security:
+    jwt-issuer: sentinel-bank
+    access-token-ttl: 30m
+    max-failed-logins: 5
+    lock-duration: 15m
+  fraud:
+    high-amount-threshold: 10000.00
+    velocity-max-transactions: 5
+    velocity-window: 10m
+    daily-outgoing-limit: 50000.00
+    new-account-age: 24h
+    new-account-max-amount: 2000.00
+
+---
+spring:
+  config:
+    activate:
+      on-profile: local
+  datasource:
+    url: jdbc:h2:mem:banking;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+
+banking:
+  security:
+    # Local-only key. Every other environment must provide JWT_SECRET.
+    jwt-secret: local-development-secret-change-me-0123456789
+
+---
+spring:
+  config:
+    activate:
+      on-profile: prod
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+
+banking:
+  security:
+    jwt-secret: ${JWT_SECRET}
