@@ -1,6 +1,6 @@
 # Sentinel Bank
 
-![CI](https://github.com/Dina-Elmowafy/sentinel-bank/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/Dina-Abdelghany/sentinel-bank/actions/workflows/ci.yml/badge.svg)
 
 A banking REST API built with Spring Boot. Customers can open accounts, deposit, withdraw and transfer money. Every withdrawal and transfer goes through a fraud check first. Suspicious ones are blocked and sent to an admin for review.
 
